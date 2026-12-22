@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExampleApp — Spot Me a Coin demo</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0a0a18;color:#f4f3ff;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+  .card{max-width:520px;width:100%;background:#11112a;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:40px 36px;text-align:center}
+  h1{margin:0 0 8px;font-size:32px}
+  p{color:#b9b7d6;line-height:1.65;font-size:15px}
+  .dl{display:inline-block;margin-top:14px;background:#a3e635;color:#0c0c22;font-weight:800;font-size:16px;padding:15px 30px;border-radius:999px;text-decoration:none}
+  .note{margin-top:22px;font-size:12.5px;color:#8b89ad}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>ExampleApp</h1>
+    <p>This is a demo download page for <strong>Spot Me a Coin</strong>.
+       Click the download button: the donation prompt appears first,
+       shows twice (the default), and the download proceeds on Continue
+       or on the final close.</p>
+    <a class="dl" href="spotmeacoin.js" download>Download ExampleApp free &darr;</a>
+    <p class="note">Demo only — the config below uses placeholder addresses.
+       Replace them with your own in the <code>SpotMeACoinConfig</code> block.
+       (The “download” here is just the spotmeacoin.js file itself.)</p>
+  </div>
+
+  <script>
+    window.SpotMeACoinConfig = {
+      projectName: 'ExampleApp',
+      coins: {
+        btc: 'your-btc-address-here',
+        eth: 'your-eth-address-here',
+        xrp: { address: 'your-xrp-address-here', note: 'No destination tag needed.' }
+      },
+      shows: 2
+    };
+  </script>
+  <script src="spotmeacoin.js"></script>
+</body>
+</html>
